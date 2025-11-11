@@ -1,0 +1,57 @@
+%Euler's Method for System 
+clear all; close all; clc; 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+f=@(t,Y)[Y(1)+2*Y(2)+Y(3) Y(1)-Y(2)+2*Y(3) 2*Y(1)+4*Y(2)-3*Y(3)]; 
+Y0=[3 4 6]; 
+t0=0;tn=1;h=0.1; 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+t=t0:h:tn; 
+n=length(t); 
+Y(1,:)=Y0; 
+for i=1:n-1 
+    Y(i+1,:)=Y(i,:)+h*f(t(i),Y(i,:)); 
+end 
+Eulersol=[t' Y] 
+%Exact solution for Example 1 
+% [x,y,z]=dsolve('Dx=x+2*y+z','Dy=x-y+2*z','Dz=2*x+4*y-3*z','x(0)=3','y(0)=4','z(0)=6','t'); 
+% x=simplify(x),y=simplify(y), z=simplify(z) 
+% exax=5*exp(3*t)-2*exp(-t); 
+% exay=1.5*exp(-t)+3.125*exp(3*t)-0.625*exp(-5*t); 
+% exaz=exp(-t)+3.75*exp(3*t)+1.25*exp(-5*t); 
+% Exasol=[t' exax' exay' exaz'] 
+'''''''''''''''''''''''''''''''''''''
+clc; clear all; close all;
+
+% Step 1: Define the system
+% Y(1) = y, Y(2) = z
+f = @(x,Y,t) [ x.^2 - Y(1) + t , x + Y(1).^2 + sin(t) ];
+
+% Step 2: Initial conditions
+Y0 = [1 0];   % [y0 z0]
+x0 = 0; xf = 0.5;
+h = 0.1;
+
+% Step 3: Create x vector
+x = x0:h:xf;
+n = length(x);
+
+% Step 4: Preallocate solution array
+Y = zeros(n,2);
+Y(1,:) = Y0;
+
+% Step 5: Euler method
+for i = 1:n-1
+    Y(i+1,:) = Y(i,:) + h*f(x(i), Y(i,:), x(i));
+end
+
+% Step 6: Display solution
+Eulersol = [x' Y]
+
+% Step 7: Plot the solutions
+figure
+plot(x, Y(:,1), '-*r', x, Y(:,2), '-*b')
+grid on
+xlabel('x')
+ylabel('Solution')
+legend('y(x) - Euler','z(x) - Euler')
+title('Euler Method Solution for System of ODEs')
